@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BellaVista Restaurante</title>
+  <link rel="stylesheet" href="style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Chef Hat" class="chef-hat">
+      <span>Bella</span>Vista
+    </div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#about">Acerca</a>
+      <a href="#menu">Menú</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#reservas" id="reservarBtn" class="btn">Reservar Mesa</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <h1>Una Experiencia Gastronómica Única</h1>
+      <p>Donde cada plato cuenta una historia de sabor, tradición e innovación</p>
+      <a href="#menu" class="btn">Ver Menú</a>
+
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div>
+      <h2>Una Tradición de <span class="highlight">Excelencia</span></h2>
+      <p>Fundado por la familia Rodríguez, nuestro restaurante nació del sueño de compartir los sabores auténticos de la
+        cocina mediterránea con nuestra comunidad.</p>
+      <p>Cada receta ha sido transmitida de generación en generación, perfeccionada con el tiempo.</p>
+      <p>Hoy, continuamos ese legado con ingredientes de la más alta calidad, técnicas culinarias innovadoras y un
+        servicio que hace sentir a cada cliente como parte de nuestra familia.</p>
+    </div>
+    <div>
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" alt="Comida elegante">
+    </div>
+  </section>
+
+  <!-- Menú con Tabs -->
+  <section id="menu">
+    <h2 style="text-align:center;">Nuestro Menú</h2>
+    <p style="text-align:center; margin-bottom:30px;">Descubre una selección cuidadosamente elaborada de platos que celebran los sabores auténticos de la cocina mediterránea</p>
+
+
+    <!-- Platos -->
+    <div class="menu-grid">
+      <!-- Entradas -->
+      <div class="menu-card entradas">
+        <img src="ft.png">
+        <div class="body">
+          <h3>Bruschetta <span class="price"></span></h3>
+          <p>Pan rústico con tomate fresco, albahaca y aceite de oliva.</p>
+        </div>
+      </div>
+      <div class="menu-card entradas">
+        <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=800&q=80">
+        <div class="body">
+          <h3>Ensalada Caprese <span class="price"></span></h3>
+          <p>Mozzarella fresca, tomate, albahaca y balsámico.</p>
+        </div>
+      </div>
+
+      <!-- Principales -->
+      <div class="menu-card principales hidden">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80">
+        <div class="body">
+          <h3>Risotto de Setas <span class="price"></span></h3>
+          <p>Arroz cremoso con setas frescas y parmesano.</p>
+        </div>
+      </div>
+      <div class="menu-card principales hidden">
+        <img src="ft4.png">
+        <div class="body">
+          <h3>Salmón a la Plancha <span class="price"></span></h3>
+          <p>Servido con espárragos y salsa de limón.</p>
+        </div>
+      </div>
+
+      <!-- Postres -->
+      <div class="menu-card postres hidden">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80">
+        <div class="body">
+          <h3>Tiramisú <span class="price"></span></h3>
+          <p>Receta italiana tradicional con mascarpone y café.</p>
+        </div>
+      </div>
+      <div class="menu-card postres hidden">
+        <img src="ft5.png">
+        <div class="body">
+          <h3>Tarta de Chocolate <span class="price"></span></h3>
+          <p>Chocolate belga con frambuesas frescas y helado de vainilla.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </section>
+
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f6f1;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            font-size: 2.5rem;
+        }
+        
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid black;
+            padding-bottom: 5px;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            margin: 0 10px;
+            background: none;
+            border: none;
+            border-radius: 8px 8px 0 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #7a6a58;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn:hover {
+            background-color: #f3eee6;
+            color: #5a3921;
+        }
+        
+        .tab-btn.active {
+            background-color: #5a3921;
+            color: white;
+            position: relative;
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -7px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #5a3921;
+            border-radius: 2px;
+        }
+        
+        .menu-content {
+            min-height: 400px;
+        }
+        
+        .menu-category {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .menu-category.active {
+            display: block;
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px dashed #e0d5c7;
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-info {
+            flex: 3;
+        }
+        
+        .item-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #5a3921;
+            margin-bottom: 5px;
+        }
+        
+        .item-desc {
+            color: #7a6a58;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        
+        .item-price {
+            flex: 1;
+            text-align: right;
+            font-weight: 700;
+            color: #5a3921;
+            font-size: 1.1rem;
+        }
+        
+        .menu-category h2 {
+            color: #5a3921;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn {
+                margin-bottom: 10px;
+                padding: 10px 15px;
+                font-size: 1rem;
+            }
+            
+            .menu-item {
+                flex-direction: column;
+            }
+            
+            .item-price {
+                text-align: left;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Precio de los Platos</h1>
+        
+        <!-- Botones Tabs -->
+        <div class="menu-tabs">
+            <button class="tab-btn active" data-category="entradas">Entradas</button>
+            <button class="tab-btn" data-category="principales">Principales</button>
+            <button class="tab-btn" data-category="postres">Postres</button>
+        </div>
+        
+        <!-- Contenido de las pestañas -->
+        <div class="menu-content">
+            <!-- Entradas -->
+            <div class="menu-category active" id="entradas">
+                <h2>Entradas</h2>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-title">Bruschetta Clásica</div>
+                        <div class="item-desc">Pan tostado con tomate fresco, albahaca y aceite de oliva extra virgen</div>
+                    </div>
+                    <div class="item-price">$8.90</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-title">Ceviche de Corvina</div>
+                        <div class="item-desc">Pescado marinado en limón con cebolla morada, cilantro y ají limo</div>
+                    </div>
+                    <div class="item-price">$12.50</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-title">Empanadas de Carne</div>
+                        <div class="item-desc">Tres empanadas horneadas rellenas de carne molida sazonada</div>
+                    </div>
+                    <div class="item-price">$9.80</div>
+                </div>
+            </div>
+            
+            <!-- Platos Principales -->
+            <div class="menu-category" id="principales">
+                <h2>Platos Principales</h2>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-title">Lomo Saltado</div>
+                        <div class="item-desc">Salteado de lomo fino con cebollas, tomates y papas fritas. Servido con arroz blanco</div>
+                    </div>
+                    <div class="item-price">$18.90</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-title">Risotto de Hongos</div>
+                        <div class="item-desc">Arroz arbóreo cremoso con mezcla de hongos silvestres y parmesano</div>
+                    </div>
+                    <div class="item-price">$16.50</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-title">Salmón a la Parrilla</div>
+                        <div class="item-desc">Filete de salmón con costra de hierbas, acompañado de vegetales asados</div>
+                    </div>
+                    <div class="item-price">$22.80</div>
+                </div>
+            </div>
+            
+            <!-- Postres -->
+            <div class="menu-category" id="postres">
+                <h2>Postres</h2>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-title">Volcán de Chocolate</div>
+                        <div class="item-desc">Pastel de chocolate con centro líquido, acompañado de helado de vainilla</div>
+                    </div>
+                    <div class="item-price">$9.50</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-title">Cheesecake de Maracuyá</div>
+                        <div class="item-desc">Tarta de queso con base de galleta y coulis de maracuyá</div>
+                    </div>
+                    <div class="item-price">$8.90</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-title">Crème Brûlée</div>
+                        <div class="item-desc">Crema de vainilla con caramelo crujiente</div>
+                    </div>
+                    <div class="item-price">$7.80</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const menuCategories = document.querySelectorAll('.menu-category');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Obtener la categoría del botón clickeado
+                    const category = button.getAttribute('data-category');
+                    
+                    // Remover la clase active de todos los botones
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Añadir la clase active al botón clickeado
+                    button.classList.add('active');
+                    
+                    // Ocultar todas las categorías
+                    menuCategories.forEach(cat => cat.classList.remove('active'));
+                    
+                    // Mostrar la categoría correspondiente
+                    document.getElementById(category).classList.add('active');
+                });
+            });
+        });
+    </script>
+    <br>
+    <hr>
+    <div>
+        </head>
+<body>
+    <div class="container">
+        <section class="contact-section">
+            <div class="contact-header">
+                <h2>Contáctanos</h2>
+                <p>Estamos aquí para responder todas tus preguntas y escuchar tus comentarios.</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="form-container">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo <span class="required">*</span></label>
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="nombre" class="form-control" placeholder="Ingrese su nombre completo" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email <span class="required">*</span></label>
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="email" class="form-control" placeholder="ejemplo@correo.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="asunto">Asunto <span class="required">*</span></label>
+                            <i class="fas fa-tag input-icon"></i>
+                            <input type="text" id="asunto" class="form-control" placeholder="Asunto de su mensaje" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje <span class="required">*</span></label>
+                            <i class="fas fa-comment input-icon"></i>
+                            <textarea id="mensaje" class="form-control" placeholder="¿En qué podemos ayudarle?" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                        
+                        <p class="form-note">Todos los campos marcados con <span class="required">*</span> son obligatorios.</p>
+                    </form>
+                    
+                    <div class="confirmation" id="confirmationMessage">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>¡Mensaje Enviado!</h3>
+                        <p>Hemos recibido su mensaje. Nos pondremos en contacto con usted en breve.</p>
+                        <p>Gracias por contactarnos.</p>
+                    </div>
+                </div>
+                
+                <div class="info-container">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Dirección</h3>
+                            <p>Calle Principal Cabarete</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Teléfono</h3>
+                            <p>+1 809-218-4692</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Email</h3>
+                            <p>info@bellavista.com</p>
+                            <p>reservas@bellavista.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Horarios</h3>
+                            <div class="horario-item">
+                                <span>Lunes:</span>
+                                <span>Cerrado</span>
+                            </div>
+                            <div class="horario-item">
+                                <span>Martes - Jueves:</span>
+                                <span>12:00 - 23:00</span>
+                            </div>
+                            <div class="horario-item">
+                                <span>Viernes - Sábado:</span>
+                                <span>12:00 - 24:00</span>
+                            </div>
+                            <div class="horario-item">
+                                <span>Domingo:</span>
+                                <span>12:00 - 22:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Síguenos en Redes Sociales</h3>
+                            <div class="social-links">
+                                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-tripadvisor"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.47531799754!2d-3.703790384603995!3d40.41677547936467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42287e23931ee7%3A0x2e4ef2e90e3c97bd!2sPlaza%20Mayor%2C%20Madrid!5e0!3m2!1ses!2ses!4v1652976003582!5m2!1ses!2ses" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            const confirmationMessage = document.getElementById('confirmationMessage');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validación básica
+                let isValid = true;
+                const requiredFields = contactForm.querySelectorAll('[required]');
+                
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        isValid = false;
+                        field.style.borderColor = '#e74c3c';
+                    } else {
+                        field.style.borderColor = '#e0d5c7';
+                    }
+                });
+                
+                if (isValid) {
+                    // Simular envío del formulario
+                    contactForm.style.display = 'none';
+                    confirmationMessage.style.display = 'block';
+                    
+                    // Aquí normalmente se enviarían los datos al servidor
+                    console.log('Formulario de contacto enviado con éxito');
+                }
+            });
+            
+            // Limpiar estilos de error al escribir
+            const inputs = contactForm.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    this.style.borderColor = '#e0d5c7';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+    </div>
+    
+</body>
+</html>
